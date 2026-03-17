@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SnapURL — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dash-page">
+<div id="prog"></div>
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+</div>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">⚡ Snap<span class="accent">URL</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+    </div>
+    <a href="index.html" class="btn btn-outline nav-dash-btn">+ New Link</a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+</div>
+<main class="dash-main">
+  <div class="dash-header">
+    <div>
+      <h1 class="dash-title">My <span class="gradient-text">Links</span></h1>
+      <p class="dash-subtitle">Manage and track all your shortened URLs</p>
+    </div>
+    <a href="index.html" class="btn btn-primary">+ Shorten New Link</a>
+  </div>
+  <div class="dash-stats">
+    <div class="dash-stat-card"><span class="ds-icon">🔗</span><div><span class="ds-num" id="dash-total">0</span><span class="ds-label">Total Links</span></div></div>
+    <div class="dash-stat-card"><span class="ds-icon">👆</span><div><span class="ds-num" id="dash-clicks">0</span><span class="ds-label">Total Clicks</span></div></div>
+    <div class="dash-stat-card"><span class="ds-icon">📅</span><div><span class="ds-num" id="dash-today">0</span><span class="ds-label">Created Today</span></div></div>
+  </div>
+  <div class="dash-controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search links..."/>
+    </div>
+    <div class="filter-wrap">
+      <button class="filter-btn active" id="filter-all">All</button>
+      <button class="filter-btn" id="filter-today">Today</button>
+      <button class="filter-btn" id="filter-week">This Week</button>
+    </div>
+  </div>
+  <div class="links-list" id="linksList"></div>
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🔗</div>
+    <h3>No links yet</h3>
+    <p>Start shortening URLs and they'll appear here</p>
+    <a href="index.html" class="btn btn-primary">Shorten your first link</a>
+  </div>
+</main>
+<footer>
+  <div class="footer-bottom" style="border-top:1px solid var(--border);padding:1.2rem var(--px);">
+    <span>© 2025 SnapURL</span>
+    <span>Built by <a href="https://github.com/KujerooMC" target="_blank" rel="noopener" class="accent">MojooMC</a></span>
+  </div>
+</footer>
+<button id="btt" title="Back to top">↑</button>
+<div id="toast"></div>
+<script src="main.js"></script>
+</body>
+</html>

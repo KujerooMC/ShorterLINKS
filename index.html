@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SnapURL — Shorten Your Links</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+</div>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">⚡ Snap<span class="accent">URL</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#how" class="nav-link">How it works</a>
+    </div>
+    <a href="dashboard.html" class="btn btn-outline nav-dash-btn">Dashboard</a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="#features">Features</a>
+  <a href="#how">How it works</a>
+</div>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge reveal"><span class="badge-dot"></span> Free forever — No signup required</div>
+    <h1 class="hero-title reveal d1">Shorten Links,<br/><span class="gradient-text">Expand Reach</span></h1>
+    <p class="hero-desc reveal d2">Turn long URLs into clean, shareable links in milliseconds. Track clicks, manage links — all for free.</p>
+    <div class="shortener-card reveal d3" id="shortenerCard">
+      <div class="inp-row">
+        <span class="inp-icon">🔗</span>
+        <input type="url" id="urlInput" class="url-input" placeholder="Paste your long URL here..."/>
+        <button class="btn-shorten" id="shortenBtn">Shorten →</button>
+      </div>
+      <div class="alias-row">
+        <span class="alias-label">snapurl.io/</span>
+        <input type="text" id="aliasInput" class="alias-input" placeholder="custom-alias (optional)" maxlength="30"/>
+      </div>
+      <div class="input-error" id="inputError"></div>
+    </div>
+    <div class="result-card" id="resultCard">
+      <div class="result-top">✅ Link shortened successfully!</div>
+      <div class="result-url-row">
+        <span class="result-short" id="resultUrl"></span>
+        <div class="result-btns">
+          <button class="rbtn rbtn-copy" id="copyBtn" title="Copy">📋</button>
+          <a class="rbtn rbtn-open" id="openBtn" href="#" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="result-original" id="resultOriginal"></div>
+      <div class="result-footer">
+        <button class="btn-new" id="btnNew">+ Shorten another</button>
+        <a href="dashboard.html" class="dash-link">View in Dashboard →</a>
+      </div>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div class="hstat"><span class="hstat-num" id="cnt-links">0</span><span class="hstat-label">Links Shortened</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-num" id="cnt-clicks">0</span><span class="hstat-label">Total Clicks</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-num">Free</span><span class="hstat-label">Forever</span></div>
+    </div>
+  </div>
+  <div class="url-pills" aria-hidden="true">
+    <div class="pill pill1">snapurl.io/yt2025</div>
+    <div class="pill pill2">snapurl.io/portfolio</div>
+    <div class="pill pill3">snapurl.io/discord</div>
+    <div class="pill pill4">snapurl.io/shop</div>
+  </div>
+</section>
+<section id="features" class="features-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Why SnapURL</span>
+      <h2 class="section-title">Everything you need,<br/><span class="gradient-text">nothing you don't</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal d1"><div class="feat-icon">⚡</div><h3>Instant Shortening</h3><p>Shorten any URL in under a second. No loading, no waiting.</p></div>
+      <div class="feat-card reveal d2"><div class="feat-icon">🎯</div><h3>Custom Aliases</h3><p>Choose your own slug like <code>snapurl.io/my-shop</code>.</p></div>
+      <div class="feat-card reveal d3"><div class="feat-icon">📊</div><h3>Click Analytics</h3><p>Track how many times your link was clicked.</p></div>
+      <div class="feat-card reveal d1"><div class="feat-icon">📋</div><h3>One-Click Copy</h3><p>Copy your short link instantly with a single click.</p></div>
+      <div class="feat-card reveal d2"><div class="feat-icon">🗂️</div><h3>Link Dashboard</h3><p>Manage all your shortened links in one place.</p></div>
+      <div class="feat-card reveal d3"><div class="feat-icon">🔒</div><h3>Always Free</h3><p>No hidden fees, no credit card. Free forever.</p></div>
+    </div>
+  </div>
+</section>
+<section id="how" class="how-section">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center;">
+      <span class="section-tag">Simple Process</span>
+      <h2 class="section-title">How it <span class="gradient-text">works</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal d1"><div class="step-num">01</div><div class="step-icon">📋</div><h3>Paste your URL</h3><p>Paste your long link into the input field.</p></div>
+      <div class="step-arrow reveal d2">→</div>
+      <div class="step reveal d2"><div class="step-num">02</div><div class="step-icon">✨</div><h3>Customize</h3><p>Add a custom alias to make your link memorable.</p></div>
+      <div class="step-arrow reveal d3">→</div>
+      <div class="step reveal d3"><div class="step-num">03</div><div class="step-icon">🚀</div><h3>Share anywhere</h3><p>Copy and share on any platform instantly.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Ready to snap your links?</h2>
+    <p class="cta-desc">Join thousands who shorten links with SnapURL every day.</p>
+    <button class="btn btn-primary" id="ctaBtn">Start for Free — It's Instant ⚡</button>
+  </div>
+</section>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">⚡ Snap<span class="accent">URL</span></div>
+      <p class="footer-desc">Free URL shortener. Shorten, share, and track your links.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Developer</h4>
+      <ul>
+        <li><a href="https://github.com/KujerooMC" target="_blank" rel="noopener">GitHub — MojooMC</a></li>
+        <li><a href="https://discord.gg/Vz2gCDrDk" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="https://www.tiktok.com/@3mk_mojoo" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SnapURL</span>
+    <span>Built by <a href="https://github.com/KujerooMC" target="_blank" rel="noopener" class="accent">MojooMC</a></span>
+  </div>
+</footer>
+<button id="btt" title="Back to top">↑</button>
+<div id="toast"></div>
+<script src="main.js"></script>
+</body>
+</html>
